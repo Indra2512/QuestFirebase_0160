@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.myfirebase"
+    namespace = "com.example.pertemuan14"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.myfirebase"
+        applicationId = "com.example.pertemuan14"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -23,8 +23,7 @@ android {
     buildTypes {
         release {
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = false
             }
         }
     }
@@ -46,17 +45,19 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
-
+    implementation(libs.androidx.material.icons.extended)
     //Firebase
-    implementation(platform (dependecyProvider = libs.firebase.bom))
+    implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.analytics)
     implementation(libs.coroutines.play.services)
     //Navigasi
     implementation(libs.navigation.compose)
-    //Viewmodel
+    //vielmodel
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)
+
+
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
