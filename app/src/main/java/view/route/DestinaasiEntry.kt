@@ -1,6 +1,5 @@
 package view.route
 
-import com.example.myfirebase.view.route.DestinasiNavigasi
 import com.example.myfirebase.R
 
 object DestinasiEntry : DestinasiNavigasi {
