@@ -1,7 +1,9 @@
 package view
 
+import android.app.AlertDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -13,6 +15,8 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
@@ -20,6 +24,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myfirebase.R
 import kotlinx.coroutines.launch
@@ -159,5 +164,17 @@ private fun BodyDetailDataSiswa(
                 )
             }
         }
+    }
+    @Composable
+    private fun BarisDetailData(
+        @StringRes labelResID: Int, itemDetail: String, modifier: Modifier = Modifier
+    ) {
+        Row(modifier = modifier) {
+            Text(stringResource(labelResID))
+            Spacer(modifier = Modifier.weight(1f))
+            Text(text = itemDetail, fontWeight = FontWeight.Bold)
+        }
+    }
+    
     }
 }
